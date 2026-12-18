@@ -6,58 +6,46 @@ from io import BytesIO
 
 st.set_page_config(
     page_title="Excel Помощник",
-    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 # ======================
-# ГРАФИЧЕСКАЯ ТЕМА — ОТТЕНКИ СЕРОГО + АНИМАЦИИ
+# СТИЛИ — тёмно-серый фон, белый текст
 # ======================
 st.markdown("""
 <style>
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes popIn {
-        0%   { opacity: 0; transform: scale(0.96); }
-        100% { opacity: 1; transform: scale(1); }
-    }
-    @keyframes slideInLeft {
-        from { opacity: 0; transform: translateX(-16px); }
-        to   { opacity: 1; transform: translateX(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
 
     * { font-family: 'Segoe UI', 'Inter', sans-serif; }
 
-    .stApp { background: #F5F5F5; }
+    .stApp { background: #2A2A2A; }
+    .stApp * { color: #FFFFFF; }
 
-    h1, h2, h3, h4, h5, h6 { color: #1A1A1A !important; }
-    .stMarkdown, p, span, label, div { color: #2A2A2A; }
+    h1, h2, h3, h4, h5, h6 { color: #FFFFFF !important; }
 
     .main-header {
-        font-size: 2.3rem; font-weight: 700; color: #1A1A1A;
-        text-align: center; margin-bottom: 0.2rem;
-        animation: fadeIn 0.6s ease-out;
+        font-size: 2rem; font-weight: 700; color: #FFFFFF;
+        text-align: center; margin-bottom: 0.3rem;
+        animation: fadeIn 0.5s ease-out;
     }
     .sub-header {
-        font-size: 1rem; color: #757575;
+        font-size: 1rem; color: #B0B0B0;
         text-align: center; margin-bottom: 1.5rem;
-        animation: fadeIn 0.9s ease-out;
+        animation: fadeIn 0.8s ease-out;
     }
 
     section[data-testid="stSidebar"] {
-        background: #EAEAEA;
-        border-right: 1px solid #D4D4D4;
-        transition: all 0.3s ease;
+        background: #1E1E1E;
+        border-right: 1px solid #3D3D3D;
     }
-    section[data-testid="stSidebar"] * { color: #2A2A2A !important; }
+    section[data-testid="stSidebar"] * { color: #FFFFFF !important; }
 
     .stButton > button, .stDownloadButton > button {
         background: #4A4A4A;
         color: #FFFFFF !important;
-        border: none;
+        border: 1px solid #5A5A5A;
         border-radius: 10px;
         padding: 0.55rem 1.4rem;
         font-weight: 500;
@@ -65,15 +53,14 @@ st.markdown("""
         transition: all 0.25s ease;
     }
     .stButton > button:hover, .stDownloadButton > button:hover {
-        background: #6B6B6B;
+        background: #5A5A5A;
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     }
-    .stButton > button:active { transform: translateY(0); }
 
     [data-testid="stMetric"] {
-        background: #FFFFFF;
-        border: 1px solid #D4D4D4;
+        background: #3A3A3A;
+        border: 1px solid #4A4A4A;
         border-radius: 12px;
         padding: 0.9rem;
         animation: popIn 0.4s ease-out;
@@ -81,77 +68,67 @@ st.markdown("""
     }
     [data-testid="stMetric"]:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     }
-    [data-testid="stMetricValue"] {
-        color: #1A1A1A !important;
-        font-size: 1.5rem; font-weight: 700;
-    }
-    [data-testid="stMetricLabel"] { color: #757575 !important; }
-
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 4px;
-        background: #EAEAEA;
-        padding: 4px;
-        border-radius: 10px;
-    }
-    .stTabs [data-baseweb="tab"] {
-        background: transparent;
-        border-radius: 8px;
-        color: #757575;
-        font-weight: 500;
-        padding: 0.5rem 1rem;
-        transition: all 0.2s ease;
-    }
-    .stTabs [data-baseweb="tab"]:hover { background: #D4D4D4; }
-    .stTabs [aria-selected="true"] {
-        background: #FFFFFF !important;
-        color: #1A1A1A !important;
-        font-weight: 700;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-
-    .streamlit-expanderHeader {
-        background: #FFFFFF;
-        border-radius: 8px;
-        transition: all 0.2s ease;
-    }
-    .streamlit-expanderHeader:hover { background: #F0F0F0; }
+    [data-testid="stMetricValue"] { color: #FFFFFF !important; font-size: 1.4rem; font-weight: 700; }
+    [data-testid="stMetricLabel"] { color: #B0B0B0 !important; }
 
     .result-card {
         text-align: center;
         padding: 2rem 1rem;
-        background: linear-gradient(135deg, #FFFFFF 0%, #F0F0F0 100%);
+        background: #3A3A3A;
         border-radius: 16px;
-        border: 1px solid #D4D4D4;
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+        border: 1px solid #4A4A4A;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
         animation: popIn 0.45s ease-out;
         margin: 0.5rem 0 1rem 0;
     }
-    .result-label { color: #757575; font-size: 0.95rem; margin-bottom: 0.4rem; }
-    .result-value { color: #1A1A1A; font-size: 3rem; font-weight: 700; line-height: 1.1; }
-    .result-note  { color: #757575; font-size: 0.85rem; margin-top: 0.6rem; }
+    .result-label { color: #B0B0B0; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .result-value { color: #FFFFFF; font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
+    .result-note  { color: #B0B0B0; font-size: 0.85rem; margin-top: 0.6rem; }
 
-    .stSelectbox > div > div,
-    .stTextInput > div > div > input,
-    .stMultiSelect > div > div {
-        background: #FFFFFF !important;
-        border: 1px solid #D4D4D4 !important;
-        border-radius: 8px !important;
-        transition: border-color 0.2s ease;
+    /* Радио-меню в сайдбаре — как кликабельные карточки */
+    section[data-testid="stSidebar"] div[role="radiogroup"] > label {
+        background: #2A2A2A;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 0.55rem 0.9rem;
+        margin-bottom: 0.35rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
     }
-    .stSelectbox > div > div:hover,
-    .stTextInput > div > div > input:hover {
-        border-color: #757575 !important;
+    section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+        background: #3A3A3A;
+        border-color: #5A5A5A;
+    }
+    section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+        background: #4A4A4A;
+        border-color: #6B6B6B;
+    }
+
+    /* Поля ввода */
+    .stTextInput > div > div > input,
+    .stTextArea > div > textarea {
+        background: #3A3A3A !important;
+        border: 1px solid #4A4A4A !important;
+        color: #FFFFFF !important;
+        border-radius: 8px !important;
     }
 
     .stAlert {
+        background: #3A3A3A;
+        border: 1px solid #4A4A4A;
+        color: #FFFFFF;
         border-radius: 10px;
-        border: 1px solid #D4D4D4;
-        background: #FFFFFF;
-        color: #2A2A2A;
-        animation: slideInLeft 0.35s ease-out;
     }
+
+    .stExpander {
+        background: #3A3A3A;
+        border: 1px solid #4A4A4A;
+        border-radius: 10px;
+    }
+
+    hr { border-color: #3D3D3D; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -186,7 +163,6 @@ def make_demo_data():
 
 
 def get_numeric_like_cols(df):
-    """Столбцы, которые можно считать как числа (включая числа, хранящиеся как текст)."""
     result = []
     for col in df.columns:
         if pd.api.types.is_numeric_dtype(df[col]):
@@ -203,67 +179,80 @@ def get_categorical_cols(df):
     return df.select_dtypes(include=["object", "category", "bool"]).columns.tolist()
 
 
-def to_excel_download(df):
-    output = BytesIO()
-    with pd.ExcelWriter(output, engine="xlsxwriter") as writer:
-        df.to_excel(writer, index=False, sheet_name="Данные")
-    return output.getvalue()
+# ======================
+# СОСТОЯНИЕ
+# ======================
+if "df" not in st.session_state:
+    st.session_state.df = None
+if "original_df" not in st.session_state:
+    st.session_state.original_df = None
+if "editor_key" not in st.session_state:
+    st.session_state.editor_key = 0
+if "last_file_id" not in st.session_state:
+    st.session_state.last_file_id = None
 
 
 # ======================
-# БОКОВАЯ ПАНЕЛЬ
+# САЙДБАР
 # ======================
 with st.sidebar:
-    st.markdown("### 📊 Excel Помощник")
+    st.markdown("### Excel Помощник")
     st.markdown("---")
+
     uploaded_file = st.file_uploader("Загрузите файл", type=["xlsx", "xls", "csv"])
-    use_demo = st.button("▶️ Демо-данные", use_container_width=True)
+
+    if uploaded_file is not None:
+        file_id = getattr(uploaded_file, "file_id", uploaded_file.name)
+        if st.session_state.last_file_id != file_id:
+            loaded = load_file(uploaded_file)
+            if loaded is not None:
+                st.session_state.df = loaded.copy()
+                st.session_state.original_df = loaded.copy()
+                st.session_state.last_file_id = file_id
+                st.session_state.editor_key += 1
+
+    if st.button("Демо-данные", use_container_width=True):
+        demo = make_demo_data()
+        st.session_state.df = demo.copy()
+        st.session_state.original_df = demo.copy()
+        st.session_state.editor_key += 1
+        st.session_state.last_file_id = None
 
     st.markdown("---")
-    st.markdown("#### Как пользоваться")
-    st.markdown("""
-    1. **Загрузите** файл или демо-данные
-    2. **Обзор** — таблица как в Excel
-    3. **Расчёты** — выберите столбец и получите среднее/сумму
-    4. **Графики** — сравнения по категориям
-    5. **Данные** — поиск, фильтр, выгрузка
-    """)
+    st.markdown("### Разделы")
+
+    section = st.radio(
+        "Раздел",
+        ["Обзор", "Расчёты", "Графики", "Редактирование"],
+        label_visibility="collapsed",
+        key="section_radio",
+    )
 
 
 # ======================
 # ЗАГОЛОВОК
 # ======================
-st.markdown('<p class="main-header">📊 Excel Помощник</p>', unsafe_allow_html=True)
-st.markdown('<p class="sub-header">Быстрый анализ таблиц для офисной работы</p>', unsafe_allow_html=True)
+st.markdown('<p class="main-header">Excel Помощник</p>', unsafe_allow_html=True)
+st.markdown('<p class="sub-header">Быстрый анализ таблиц</p>', unsafe_allow_html=True)
 
 
 # ======================
-# ЗАГРУЗКА ДАННЫХ
+# ПРОВЕРКА ДАННЫХ
 # ======================
-if "demo_loaded" not in st.session_state:
-    st.session_state.demo_loaded = False
-if use_demo:
-    st.session_state.demo_loaded = True
-
-df = None
-if uploaded_file is not None:
-    df = load_file(uploaded_file)
-elif st.session_state.demo_loaded:
-    df = make_demo_data()
-    st.info("📌 Показаны демонстрационные данные. Загрузите свой файл в боковой панели.")
+df = st.session_state.df
 
 if df is None:
     st.markdown("""
-    <div style='text-align:center; padding:3rem; animation: fadeIn 0.6s ease-out;'>
-        <h3>👋 Добро пожаловать!</h3>
-        <p style='color:#757575;'>Загрузите Excel или CSV-файл в боковой панели слева,<br>
-        или нажмите <b>«Демо-данные»</b>, чтобы посмотреть, как всё работает.</p>
+    <div style='text-align:center; padding:3rem;'>
+        <h3>Добро пожаловать</h3>
+        <p style='color:#B0B0B0;'>Загрузите Excel или CSV-файл в боковой панели,<br>
+        или нажмите «Демо-данные».</p>
     </div>
     """, unsafe_allow_html=True)
     st.stop()
 
 if df.empty:
-    st.error("Файл пустой.")
+    st.warning("Таблица пустая.")
     st.stop()
 
 numeric_like = get_numeric_like_cols(df)
@@ -272,20 +261,16 @@ datetime_cols = df.select_dtypes(include=["datetime64", "datetimetz"]).columns.t
 
 
 # ======================
-# ВКЛАДКИ
+# РАЗДЕЛЫ
 # ======================
-tab_overview, tab_calc, tab_charts, tab_data = st.tabs(
-    ["📋 Обзор", "🧮 Расчёты", "📈 Графики", "🔍 Данные"]
-)
+
+# ---------- ОБЗОР ----------
+if section == "Обзор":
+    st.dataframe(df, use_container_width=True, height=700)
 
 
-# ========== ОБЗОР — только таблица ==========
-with tab_overview:
-    st.dataframe(df, use_container_width=True, height=680)
-
-
-# ========== РАСЧЁТЫ ==========
-with tab_calc:
+# ---------- РАСЧЁТЫ ----------
+elif section == "Расчёты":
     st.markdown("### Быстрые расчёты")
 
     if not numeric_like:
@@ -320,7 +305,6 @@ with tab_calc:
                 if len(selected) > 3:
                     filter_desc += f" +{len(selected) - 3}"
 
-        # Принудительно числовой тип — защищает от строк с числами
         series = pd.to_numeric(work_df[calc_col], errors="coerce").dropna()
 
         if len(series) == 0:
@@ -336,8 +320,7 @@ with tab_calc:
             }
             result = stats[calc_op]
             unique_n = int(series.nunique())
-
-            warn_note = " · ⚠️ только 1 уникальное значение" if unique_n == 1 else ""
+            warn_note = " · только 1 уникальное значение" if unique_n == 1 else ""
 
             st.markdown(f"""
             <div class="result-card">
@@ -356,8 +339,8 @@ with tab_calc:
                     st.metric(name, f"{val:,.2f}")
 
 
-# ========== ГРАФИКИ ==========
-with tab_charts:
+# ---------- ГРАФИКИ ----------
+elif section == "Графики":
     st.markdown("### Графики")
 
     if not numeric_like or not categorical_cols:
@@ -396,13 +379,18 @@ with tab_charts:
                 fig = px.bar(
                     grouped, x=x_col, y=y_col,
                     title=f"{agg_func} {y_col} по {x_col}",
-                    color=y_col, color_continuous_scale="Greys", text_auto=".2s",
+                    text_auto=".2s",
                 )
+                fig.update_traces(marker_color="#8B8B8B")
             elif chart_type == "Круговой (топ-N)":
+                gray_palette = ["#FFFFFF", "#E0E0E0", "#C0C0C0",
+                                "#A0A0A0", "#808080", "#606060"]
+                n = max(len(grouped), 1)
+                colors = [gray_palette[i % len(gray_palette)] for i in range(n)]
                 fig = px.pie(
                     grouped, names=x_col, values=y_col,
                     title=f"{agg_func} {y_col} по {x_col}",
-                    color_discrete_sequence=px.colors.sequential.Greys_r,
+                    color_discrete_sequence=colors,
                 )
             else:
                 grouped = grouped.sort_values(x_col)
@@ -410,70 +398,51 @@ with tab_charts:
                     grouped, x=x_col, y=y_col,
                     title=f"{agg_func} {y_col} по {x_col}", markers=True,
                 )
+                fig.update_traces(
+                    line=dict(color="#CCCCCC", width=3),
+                    marker=dict(size=9, color="#FFFFFF", line=dict(color="#CCCCCC", width=1)),
+                )
 
             fig.update_layout(
-                height=500, plot_bgcolor="#FFFFFF",
-                paper_bgcolor="#FFFFFF",
-                font=dict(color="#2A2A2A"),
-                title_font=dict(color="#1A1A1A", size=18),
+                height=520,
+                plot_bgcolor="#3A3A3A",
+                paper_bgcolor="#2A2A2A",
+                font=dict(color="#FFFFFF"),
+                title_font=dict(color="#FFFFFF", size=18),
             )
-            fig.update_xaxes(tickangle=-45)
+            fig.update_xaxes(tickangle=-45, color="#FFFFFF", gridcolor="#4A4A4A")
+            fig.update_yaxes(color="#FFFFFF", gridcolor="#4A4A4A")
             st.plotly_chart(fig, use_container_width=True)
 
         except Exception as e:
             st.error(f"Не удалось построить график: {e}")
 
 
-# ========== ДАННЫЕ ==========
-with tab_data:
-    st.markdown("### Поиск, фильтр и выгрузка")
-    filtered_df = df.copy()
+# ---------- РЕДАКТИРОВАНИЕ ----------
+elif section == "Редактирование":
+    st.markdown("### Редактирование таблицы")
+    st.markdown("Меняйте ячейки, добавляйте и удаляйте строки. Изменения применятся во всех разделах.")
 
-    search = st.text_input("🔍 Поиск по всем столбцам", placeholder="Введите текст или число...")
-    if search:
-        mask = filtered_df.astype(str).apply(
-            lambda row: row.str.contains(search, case=False, na=False).any(), axis=1
-        )
-        filtered_df = filtered_df[mask]
-
-    if categorical_cols:
-        with st.expander("Фильтры по категориям", expanded=False):
-            for col in categorical_cols[:6]:
-                vals = sorted(df[col].dropna().astype(str).unique().tolist())
-                sel = st.multiselect(col, options=vals, default=vals, key=f"f_{col}")
-                if sel:
-                    filtered_df = filtered_df[filtered_df[col].astype(str).isin(sel)]
-
-    if numeric_like:
-        with st.expander("Фильтры по числам", expanded=False):
-            for col in numeric_like[:4]:
-                s = pd.to_numeric(df[col], errors="coerce").dropna()
-                if len(s) > 0:
-                    mn, mx = float(s.min()), float(s.max())
-                    if mn != mx:
-                        r = st.slider(col, mn, mx, (mn, mx), key=f"n_{col}")
-                        s_filt = pd.to_numeric(filtered_df[col], errors="coerce")
-                        filtered_df = filtered_df[
-                            (s_filt >= r[0]) & (s_filt <= r[1])
-                        ]
-
-    st.markdown("---")
-    st.markdown(f"#### Найдено: **{len(filtered_df):,}** из {len(df):,} строк")
-    st.dataframe(filtered_df, use_container_width=True, height=400)
-
-    st.markdown("---")
-    st.download_button(
-        "💾 Скачать отфильтрованные данные",
-        data=to_excel_download(filtered_df),
-        file_name="filtered_data.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    edited_df = st.data_editor(
+        df,
         use_container_width=True,
+        num_rows="dynamic",
+        key=f"editor_{st.session_state.editor_key}",
+        height=600,
     )
 
+    if edited_df is not None and not edited_df.equals(df):
+        st.session_state.df = edited_df
 
-st.markdown("---")
-st.markdown(
-    "<div style='text-align:center; color:#757575; font-size:0.85rem;'>"
-    "Excel Помощник · быстрый анализ таблиц</div>",
-    unsafe_allow_html=True,
-)
+    st.markdown("---")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Строк", f"{len(st.session_state.df):,}")
+    c2.metric("Столбцов", len(st.session_state.df.columns))
+    c3.metric("Пропусков", f"{int(st.session_state.df.isnull().sum().sum()):,}")
+
+    st.markdown("---")
+    if st.button("Сбросить изменения"):
+        if st.session_state.original_df is not None:
+            st.session_state.df = st.session_state.original_df.copy()
+            st.session_state.editor_key += 1
+            st.rerun()
